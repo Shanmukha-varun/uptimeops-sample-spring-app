@@ -1,11 +1,31 @@
-FROM maven:3.9.6-eclipse-temurin-17 AS build
-WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-RUN mvn clean package -DskipTests
 
-FROM eclipse-temurin:17-jre-alpine
+# Stage 1: Build and test
+FROM maven:3.9-eclipse-temurin-17 AS build
+
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+
+COPY src ./src
+
+RUN mvn -B clean package
+
+# Stage 2: Application runtime
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+RUN addgroup -S appgroup && \
+    adduser -S appuser -G appgroup
+
+COPY --from=build --chown=appuser:appgroup \
+    /app/target/*.jar app.jar
+
+USER appuser
+
 EXPOSE 8080
+
+ENV DEMO_FAILURE_ENABLED=false
+
 ENTRYPOINT ["java", "-jar", "app.jar"]

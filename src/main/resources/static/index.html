@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>DemoShop | Technology Store</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/">Demo<span>Shop</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+    </nav>
+
+    <div class="health-status">
+        <span id="health-dot" class="status-dot"></span>
+        <span id="health-text">Checking status...</span>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">TECHNOLOGY COLLECTION</span>
+
+        <h1>Upgrade your<br> everyday.</h1>
+
+        <p>
+            Discover technology designed for work,
+            play and everything in between.
+        </p>
+
+        <a href="#products" class="primary-button">
+            Explore Products
+        </a>
+    </div>
+
+    <div class="hero-panel">
+        <div class="hero-symbol">⚡</div>
+        <h2>Built for performance.</h2>
+        <p>Simple. Reliable. Connected.</p>
+    </div>
+</section>
+
+<main id="products" class="catalogue">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">EXPLORE OUR STORE</span>
+            <h2>Our Collection</h2>
+        </div>
+        <span id="product-count">Loading products...</span>
+    </div>
+
+    <div class="toolbar">
+        <input type="search"
+               id="search"
+               placeholder="Search products..."
+               aria-label="Search products">
+
+        <select id="category" aria-label="Product category">
+            <option value="All">All Categories</option>
+            <option value="Audio">Audio</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Wearables">Wearables</option>
+        </select>
+    </div>
+
+    <div id="product-grid" class="product-grid">
+        <p>Loading products...</p>
+    </div>
+
+</main>
+
+<section class="technology-section">
+    <h2>Powered by modern technology</h2>
+    <p>A sample cloud-native application for UptimeOps.</p>
+
+    <div class="technology-tags">
+        <span>Spring Boot</span>
+        <span>Docker</span>
+        <span>Kubernetes</span>
+        <span>Jenkins</span>
+        <span>Prometheus</span>
+    </div>
+</section>
+
+<footer>
+    <div>
+        <strong>DemoShop</strong>
+        <p>UptimeOps Demonstration Application</p>
+    </div>
+
+    <span id="app-version">Loading version...</span>
+</footer>
+
+</body>
+</html>
